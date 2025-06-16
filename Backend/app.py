@@ -1,1 +1,1 @@
-This is my first GitHub file
+app = Flask(__name__)
