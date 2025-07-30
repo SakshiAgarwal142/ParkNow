@@ -15,7 +15,7 @@
     <!-- ➕ Add Lot Modal -->
     <MDBModal v-model="showAddForm" staticBackdrop>
       <MDBModalHeader>
-        <MDBTypography tag="h4" class="mb-0">New Parking Lot</MDBTypography>
+        <MDBTypography tag="h4" class="mb-0"> 🔍 New Parking Lot</MDBTypography>
       </MDBModalHeader>
       <MDBModalBody>
         <MDBForm @submit.prevent="addParkingLot">

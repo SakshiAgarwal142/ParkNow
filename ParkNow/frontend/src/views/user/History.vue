@@ -2,103 +2,134 @@
   <MDBContainer class="mt-4">
     <h2 class="text-center mb-4 glowing-title">📜 Your Reservation History</h2>
 
-    <!-- Loading -->
+    <!-- ⌛ Loading Spinner -->
     <div v-if="loading" class="text-center my-5">
       <MDBSpinner color="primary" />
     </div>
 
-    <!-- No Data -->
+    <!-- 🛛 No Reservations -->
     <div v-else-if="reservations.length === 0" class="text-center text-muted mt-4">
       🚫 No reservations found.
     </div>
-    
-  <div v-else>
-  <!-- ✅ Export Button -->
-    <div class="d-flex justify-content-end mb-3">
-      <MDBBtn color="info" @click="exportCSV" :disabled="loading">
-        📥 Export CSV
-      </MDBBtn>
+
+    <!-- 🔍 Search, Filter, Export -->
+    <div v-else>
+      <MDBRow class="mb-4 align-items-end">
+        <!-- 🔽 Filter Dropdown -->
+        <MDBCol md="4">
+          <div class="form-group">
+            <select v-model="searchField" class="form-select" id="searchField">
+              <option disabled value="filterby">🔍 Filter by:</option>
+              <option value="vehicle_number">Vehicle Number</option>
+              <option value="lot_name">Lot Name</option>
+              <option value="status">Status</option>
+              <option value="spot_number">Spot Number</option>
+            </select>
+          </div>
+        </MDBCol>
+
+        <!-- 🔍 Search Input -->
+        <MDBCol md="4">
+          <MDBInput
+            label="Search My Reservations"
+            v-model="searchQuery"
+            type="text"
+            class="form-control glowing-input"
+            placeholder="Start typing to filter..."
+          />
+        </MDBCol>
+
+        <!-- 🔍 Search Button -->
+        <MDBCol md="2">
+          <MDBBtn color="primary" block @click="applySearch">
+            🔍 Search
+          </MDBBtn>
+        </MDBCol>
+
+        <!-- 📅 Export Button -->
+        <MDBCol md="2">
+          <MDBBtn color="info" block @click="exportCSV" :disabled="loading">
+            📅 Export CSV
+          </MDBBtn>
+        </MDBCol>
+      </MDBRow>
+
+      <!-- ⛽ Reservation Cards -->
+      <MDBRow>
+        <MDBCol
+          v-for="reservation in reservations"
+          :key="reservation.reservation_id"
+          v-show="matchesSearch(reservation)"
+          md="6"
+          lg="4"
+          class="mb-4"
+        >
+          <MDBCard class="parchment-card shadow-4">
+            <MDBCardBody>
+              <h5 class="card-title">{{ reservation.lot_name || 'Unknown' }}</h5>
+              <p><strong>ID:</strong> {{ reservation.reservation_id }}</p>
+              <p><strong>Vehicle No:</strong> {{ reservation.vehicle_number }}</p>
+              <p><strong>Parking Time:</strong> {{ reservation.parking_timestamp || 'N/A' }}</p>
+              <p><strong>Leaving Time:</strong> {{ reservation.leaving_timestamp || 'Not left yet' }}</p>
+
+              <p>
+                <strong>Status:</strong>
+                <span :class="statusClass(reservation.status)">
+                  {{ reservation.status }}
+                </span>
+              </p>
+
+              <p>
+                <strong>Payment:</strong>
+                <span :class="paymentClass(reservation.payment_status)">
+                  {{ reservation.payment_status }}
+                </span>
+              </p>
+
+              <MDBCardText class="mt-2">
+                <MDBBadge color="info" class="me-2">⏳ Duration: {{ reservation.duration_minutes }} min</MDBBadge>
+                <MDBBadge color="success">
+                  💸 ₹ Total cost:
+                  <span v-if="reservation.status === 'completed'">
+                    {{ reservation.parking_cost }}
+                  </span>
+                  <span v-else>-</span>
+                </MDBBadge>
+                <br />
+                <MDBBadge color="secondary">📊 Cost breakdown: {{ reservation.cost_breakdown }}</MDBBadge>
+              </MDBCardText>
+
+              <MDBTooltip tag="span" title="How cost was calculated">
+                📊 Breakdown: <u>{{ reservation.cost_breakdown }}</u>
+              </MDBTooltip>
+
+              <MDBBtn
+                v-if="reservation.status === 'active'"
+                color="danger"
+                size="sm"
+                @click="openReleaseModal(reservation)"
+              >
+                Release
+              </MDBBtn>
+              <MDBBtn v-else color="success" size="sm" disabled>
+                Parked Out
+              </MDBBtn>
+            </MDBCardBody>
+          </MDBCard>
+        </MDBCol>
+      </MDBRow>
     </div>
-    <!-- Reservations -->
-    <MDBRow>
-      <MDBCol
-        v-for="reservation in reservations"
-        :key="reservation.reservation_id"
-        md="6"
-        lg="4"
-        class="mb-4"
-      >
-        <MDBCard class="parchment-card shadow-4">
-          <MDBCardBody>
-            <h5 class="card-title"> {{ reservation.lot_name || 'Unknown' }}</h5>
-            <p><strong>ID:</strong> {{ reservation.reservation_id }}</p>
-            <p><strong>Vehicle No:</strong> {{ reservation.vehicle_number }}</p>
-            <p><strong>Parking Time:</strong> {{ reservation.parking_timestamp || 'N/A' }}</p>
-            <p><strong>Leaving Time:</strong> {{ reservation.leaving_timestamp || 'Not left yet' }}</p>
-            <!-- <p><strong>Cost:</strong> ₹{{reservation.parking_cost || 0 }}</p> -->
-            <p>
-            <strong>Status:</strong>
-            <span :class="statusClass(reservation.status)">
-                {{ reservation.status }}
-            </span>
-            </p>
-            <p>
-            <strong>Payment:</strong>
-            <span :class="paymentClass(reservation.payment_status)">
-                {{ reservation.payment_status }}
-            </span>
-            </p>
 
-            <!-- ✅ NEW BLOCK HERE -->
-            <MDBCardText class="mt-2">
-            <MDBBadge color="info" class="me-2">⏳Duration: {{ reservation.duration_minutes }} min</MDBBadge>
-            <MDBBadge color="success"> 💸 ₹ Total cost: <span v-if="reservation.status === 'completed'"> {{ reservation.parking_cost }} </span>                                                                                    
-            <span v-else>-</span> </MDBBadge> 
-
-            <br>
-            <MDBBadge color="secondary">📊Cost breakdown:  {{ reservation.cost_breakdown }}</MDBBadge>
-            </MDBCardText>
-
-            <MDBTooltip tag="span" title="How cost was calculated">
-            📊 Breakdown: <u>{{ reservation.cost_breakdown }}</u>
-            </MDBTooltip>
-
-            <!-- Action Button -->
-            <MDBBtn
-              v-if="reservation.status === 'active'"
-              color="danger"
-              size="sm"
-              @click="openReleaseModal(reservation)"
-            >
-              Release
-            </MDBBtn>
-            <MDBBtn
-              v-else
-              color="success"
-              size="sm"
-              disabled
-            >
-              Parked Out
-            </MDBBtn>
-          </MDBCardBody>
-        </MDBCard>
-      </MDBCol>
-    </MDBRow>
-  </div>
-    <!-- Pagination -->
+    <!-- ⏹ Pagination -->
     <div v-if="totalPages > 1" class="d-flex justify-content-center mt-4">
-      <MDBBtn color="dark" :disabled="page === 1" @click="changePage(page - 1)" class="me-2">
-        ⏮ Prev
-      </MDBBtn>
-      <MDBBtn color="dark" :disabled="page === totalPages" @click="changePage(page + 1)">
-        Next ⏭
-      </MDBBtn>
+      <MDBBtn color="dark" :disabled="page === 1" @click="changePage(page - 1)" class="me-2">⏮ Prev</MDBBtn>
+      <MDBBtn color="dark" :disabled="page === totalPages" @click="changePage(page + 1)">Next ⏭</MDBBtn>
     </div>
 
-    <!-- Error -->
+    <!-- ⚠️ Error Message -->
     <div v-if="error" class="alert alert-danger mt-3 text-center">{{ error }}</div>
 
-    <!-- Release Modal -->
+    <!-- 🚪 Release Modal -->
     <MDBModal v-model="showModal" staticBackdrop>
       <MDBModalHeader>
         <MDBModalTitle>Release the Parking Spot</MDBModalTitle>
@@ -111,8 +142,7 @@
         <p><strong>Duration:</strong> {{ selected.duration_minutes || 'Ongoing' }} minutes</p>
         <p><strong>Cost per hour:</strong> ₹{{ selected.parking_cost }}</p>
         <p><strong>Cost Breakdown:</strong> {{ selected.cost_breakdown || 'Pending' }}</p>
-        </MDBModalBody>
-
+      </MDBModalBody>
       <MDBModalFooter>
         <MDBBtn color="secondary" @click="showModal = false">Cancel</MDBBtn>
         <MDBBtn color="danger" @click="releaseSpot">Release</MDBBtn>
@@ -120,6 +150,8 @@
     </MDBModal>
   </MDBContainer>
 </template>
+
+
 
 <script setup>
 import {
@@ -281,6 +313,21 @@ const exportCSV = async () => {
   }
 }
 
+const searchField = ref('filterby')  // Default selected filter field
+const searchQuery = ref('')          // Search input value
+
+function matchesSearch(res) {
+  const field = searchField.value
+  const value = res[field]?.toString().toLowerCase() || ''
+  return value.includes(searchQuery.value.trim().toLowerCase())
+}
+
+function applySearch() {
+  searchQuery.value = searchQuery.value.trim()
+}
+
+
+
 onMounted(fetchReservations)
 </script>
 
@@ -299,6 +346,16 @@ onMounted(fetchReservations)
   font-family: 'Cinzel', serif;
   text-shadow: 1px 1px 8px gold;
 }
+.glowing-input {
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+}
+.glowing-input:focus {
+  outline: none;
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.6);
+}
+
 </style>
 
 

@@ -1,11 +1,50 @@
-<template>
+<template> 
   <MDBContainer class="mt-4">
     <h2 class="text-center mb-4 glowing-title">🅿️ Reserve a Parking Spot</h2>
 
+    <!-- 🔍 Live Search Filter -->
+    <MDBRow class="align-items-center mb-4">
+      <MDBCol md="4">
+        <div class="form-group">
+          <select v-model="searchField" class="form-select">
+            <option disabled value="filterby">🔍 Filter by:</option>
+            <option value="prime_location_name">Location Name</option>
+          <option value="address">Address</option>
+          <option value="pin_code">Pin Code</option>
+          <option value="id">Lot ID</option>
+          <option value="price">Price</option>
+          <option value="available_spots">Available Spots</option>
+          </select>
+        </div>
+      </MDBCol>
+      <MDBCol md="4" class="mb-2">
+        <MDBInput
+          v-model="searchQuery"
+          label="Type to search Available Parking..."
+          type="text"
+          class="glowing-title"
+          placeholder="Start typing to filter ..."
+        />
+      </MDBCol>
+      <MDBCol md="4" class="d-flex align-items-end">
+        <MDBBtn color="primary" @click="applySearch">🔍 Search</MDBBtn>
+      </MDBCol>
+    </MDBRow>
+
+    <!-- ❗ No Match Message -->
+    <div
+      v-if="searchQuery && !lots.some(lot => matchesSearch(lot))"
+      class="text-center text-muted mb-4"
+    >
+      🚫 No matching lots found.
+    </div>
+
+    <!-- 🚗 Parking Lots -->
     <MDBRow>
       <MDBCol
         v-for="lot in lots"
         :key="lot.id"
+        v-show="!searchQuery || matchesSearch(lot)"
         md="6"
         lg="4"
         class="mb-4"
@@ -47,49 +86,49 @@
       </MDBBtn>
     </div>
 
-        <!-- Reservation Modal -->
-    <div v-if="selectedLot" class="modal d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5)">
-    <div class="modal-dialog">
+    <!-- Reservation Modal -->
+    <div
+      v-if="selectedLot"
+      class="modal d-block"
+      tabindex="-1"
+      style="background-color: rgba(0,0,0,0.5)"
+    >
+      <div class="modal-dialog">
         <div class="modal-content">
-        <form @submit.prevent="handleReservation">
+          <form @submit.prevent="handleReservation">
             <div class="modal-header">
-            <h5 class="modal-title">Book the Parking Spot @{{ selectedLot.prime_location_name }}</h5>
-            <button type="button" class="btn-close" @click="selectedLot = null; selectedSpot = null"></button>
+              <h5 class="modal-title">Book the Parking Spot @{{ selectedLot.prime_location_name }}</h5>
+              <button type="button" class="btn-close" @click="selectedLot = null; selectedSpot = null"></button>
             </div>
             <div class="modal-body">
-
-            <!-- Lot ID (prefilled) -->
-            <div class="mb-3">
+              <div class="mb-3">
                 <label class="form-label">Lot ID</label>
                 <input type="text" class="form-control" :value="selectedLot.id" readonly />
-            </div>
+              </div>
 
-            <!-- User ID (prefilled) -->
-            <div class="mb-3">
+              <div class="mb-3">
                 <label class="form-label">User ID</label>
                 <input type="text" class="form-control" :value="user.id" readonly />
-            </div>               
-             <!-- Parking Cost (optional/editable or calculated) -->
-            <div class="mb-3">
+              </div>
+
+              <div class="mb-3">
                 <label class="form-label">Parking Cost (₹)</label>
                 <input v-model="parkingCost" type="number" class="form-control" required />
-            </div>
-    
+              </div>
 
-            <!-- Vehicle Number (editable) -->
-            <div class="mb-3">
+              <div class="mb-3">
                 <label class="form-label">Vehicle Number</label>
                 <input v-model="vehicleNumber" type="text" class="form-control" required />
-            </div>
+              </div>
             </div>
 
             <div class="modal-footer">
-            <MDBBtn color="secondary" @click="selectedLot = null; selectedSpot = null">Cancel</MDBBtn>
-            <MDBBtn type="submit" color="primary">Reserve</MDBBtn>
+              <MDBBtn color="secondary" @click="selectedLot = null; selectedSpot = null">Cancel</MDBBtn>
+              <MDBBtn type="submit" color="primary">Reserve</MDBBtn>
             </div>
-        </form>
+          </form>
         </div>
-    </div>
+      </div>
     </div>
 
     <!-- Alerts -->
@@ -97,6 +136,8 @@
     <div v-if="successMessage" class="alert alert-success mt-3 text-center">{{ successMessage }}</div>
   </MDBContainer>
 </template>
+
+
 
 <script setup>
 import {
@@ -190,6 +231,18 @@ const changePage = (newPage) => {
     page.value = newPage
     fetchLots()
   }
+}
+const searchField = ref('filterby')  // Default selected filter field
+const searchQuery = ref('')          // Search input value
+
+function matchesSearch(res) {
+  const field = searchField.value
+  const value = res[field]?.toString().toLowerCase() || ''
+  return value.includes(searchQuery.value.trim().toLowerCase())
+}
+
+function applySearch() {
+  searchQuery.value = searchQuery.value.trim()
 }
 
 onMounted(fetchLots)

@@ -2,6 +2,34 @@
   <MDBContainer class="mt-4">
     <h2 class="text-center mb-4 glowing-title">🧙‍♂️ All Registered Wizards</h2>
 
+    <!-- 🔍 Search + Filter -->
+    <MDBRow class="mb-3">
+       <MDBCol md="4">
+        <div class="form-group">
+          <select v-model="searchField" class="form-select">
+            <option disabled value="filterby">🔍Filter by:</option>
+            <option value="username">Username</option>
+            <option value="email">Email</option>
+            <option value="full_name">Full Name</option>
+            <option value="id">User ID</option>
+          </select>
+        </div>
+      </MDBCol>
+      <MDBCol md="4">
+        <MDBInput
+          v-model="searchQuery"
+          label="Search UserInfo"
+          placeholder="Search users..."
+          class="form-control glowing-input"
+          text="Search by username, email, or full name"
+        />
+      </MDBCol>
+      <MDBCol md="4" class="d-flex align-items-end">
+        <MDBBtn color="primary" @click="applySearch">🔍 Search</MDBBtn>
+      </MDBCol>
+    </MDBRow>
+
+    <!-- 🧙‍♂️ User Cards -->
     <MDBRow>
       <MDBCol
         v-for="user in users"
@@ -9,6 +37,7 @@
         md="6"
         lg="4"
         class="mb-4"
+        v-show="!searchQuery || matchesSearch(user)"
       >
         <MDBCard class="parchment-card shadow-4">
           <MDBCardBody>
@@ -47,6 +76,8 @@
     </div>
   </MDBContainer>
 </template>
+
+
 
 <script setup>
 import {
@@ -96,7 +127,18 @@ const changePage = (newPage) => {
     fetchUsers()
   }
 }
+const searchField = ref('filterby')  // Default selected filter field
+const searchQuery = ref('')          // Search input value
 
+function matchesSearch(res) {
+  const field = searchField.value
+  const value = res[field]?.toString().toLowerCase() || ''
+  return value.includes(searchQuery.value.trim().toLowerCase())
+}
+
+function applySearch() {
+  searchQuery.value = searchQuery.value.trim()
+}
 onMounted(() => {
   fetchUsers()
 })
