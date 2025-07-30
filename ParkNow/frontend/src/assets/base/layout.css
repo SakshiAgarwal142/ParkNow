@@ -1,0 +1,23 @@
+/* :root {
+  --primary-glow: #ffc107;
+  --gold-glow: #f5e642;
+  --parchment: #fefae0;
+  --topbar-bg: #2c2c54;
+  --sidebar-bg: #1e1e2f;
+  --navbar-bg: #1a1a2e;
+  --footer-bg: #2e2e3e;
+  --text-light: #ffffff;
+  --glow-color: rgba(255, 215, 0, 0.5);
+  --hover-glow: 0 0 8px var(--gold-glow);
+}
+
+body.dark-mode {
+  --topbar-bg: #111;
+  --navbar-bg: #141414;
+  --sidebar-bg: #101010;
+  --footer-bg: #1a1a1a;
+  --text-light: #ddd;
+} */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}

@@ -1,0 +1,46 @@
+/* src/assets/base/topbar.css */
+/* .topbar {
+  background-color: var(--topbar-bg);
+  color: var(--text-light);
+  height: 60px;
+  box-shadow: 0 0 8px var(--glow-color);
+  z-index: 1001;
+  position: sticky;
+  top: 0;
+  width: 100%;
+}
+
+.topbar-icon {
+  font-size: 1.6rem;
+  color: var(--primary-glow);
+  animation: floatIcon 2s infinite ease-in-out;
+}
+
+.topbar-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-light);
+}
+
+.notification {
+  cursor: pointer;
+}
+
+.bell-icon {
+  font-size: 1.2rem;
+  color: var(--gold-glow);
+}
+
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-size: 0.6rem;
+  padding: 3px 6px;
+} */
