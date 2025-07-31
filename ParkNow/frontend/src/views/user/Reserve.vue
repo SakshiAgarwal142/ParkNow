@@ -1,45 +1,47 @@
-<template> 
+<template>
   <MDBContainer class="mt-4">
-    <h2 class="text-center mb-4 glowing-title">🅿️ Reserve a Parking Spot</h2>
+    <h2 class="text-center mb-5 glowing-title">
+      ✨ Ready to Reserve Parking Spot? ✨
+    </h2>
 
-    <!-- 🔍 Live Search Filter -->
-    <MDBRow class="align-items-center mb-4">
+    <!-- 🔍 Glowing Live Search Filter -->
+    <MDBRow class="align-items-center mb-5 bg-dark py-3 rounded search-glow">
       <MDBCol md="4">
-        <div class="form-group">
-          <select v-model="searchField" class="form-select">
-            <option disabled value="filterby">🔍 Filter by:</option>
-            <option value="prime_location_name">Location Name</option>
-          <option value="address">Address</option>
-          <option value="pin_code">Pin Code</option>
-          <option value="id">Lot ID</option>
-          <option value="price">Price</option>
-          <option value="available_spots">Available Spots</option>
-          </select>
-        </div>
+        <select v-model="searchField" class="form-select glowing-select">
+          <option disabled value="filterby">🔍 Filter by:</option>
+          <option value="prime_location_name">📍 Location</option>
+          <option value="address">🗺 Address</option>
+          <option value="pin_code">📮 Pin Code</option>
+          <option value="id">🆔 Lot ID</option>
+          <option value="price">💸 Price</option>
+          <option value="available_spots">🅿️ Availability</option>
+        </select>
       </MDBCol>
-      <MDBCol md="4" class="mb-2">
+      <MDBCol md="4">
         <MDBInput
           v-model="searchQuery"
           label="Type to search Available Parking..."
           type="text"
-          class="glowing-title"
-          placeholder="Start typing to filter ..."
+          class="text-glow"
+          placeholder="✨ Start typing a keyword..."
         />
       </MDBCol>
-      <MDBCol md="4" class="d-flex align-items-end">
-        <MDBBtn color="primary" @click="applySearch">🔍 Search</MDBBtn>
+      <MDBCol md="4" class="d-flex justify-content-end">
+        <MDBBtn color="warning" class="text-dark fw-bold sparkle-btn" @click="applySearch">
+          🔍 Search
+        </MDBBtn>
       </MDBCol>
     </MDBRow>
 
-    <!-- ❗ No Match Message -->
+    <!-- 🚫 No Match Message -->
     <div
       v-if="searchQuery && !lots.some(lot => matchesSearch(lot))"
-      class="text-center text-muted mb-4"
+      class="text-center text-muted mb-4 glowing-title"
     >
-      🚫 No matching lots found.
+      🚫 No matching magical lots found.
     </div>
 
-    <!-- 🚗 Parking Lots -->
+    <!-- ✨ Parking Lot Cards -->
     <MDBRow>
       <MDBCol
         v-for="lot in lots"
@@ -49,14 +51,16 @@
         lg="4"
         class="mb-4"
       >
-        <MDBCard class="parchment-card shadow-4">
+        <MDBCard class="parchment-card shadow-5 hover-elevate">
           <MDBCardBody>
-            <h5 class="card-title">{{ lot.prime_location_name }}</h5>
-            <p><strong>ID:</strong> {{ lot.id }}</p>
-            <p><strong>Address:</strong> {{ lot.address }}</p>
-            <p><strong>Pin Code:</strong> {{ lot.pin_code }}</p>
-            <p><strong>Price:</strong> ₹{{ lot.price }}</p>
-            <p><strong>Total Spots:</strong> {{ lot.number_of_spots }}</p>
+            <h5 class="card-title text-warning text-glow">
+              <i class="fas fa-map-marker-alt me-2"></i>{{ lot.prime_location_name }}
+            </h5>
+            <p><i class="fas fa-id-card me-2 text-light"></i><strong>ID:</strong> {{ lot.id }}</p>
+            <p><i class="fas fa-map me-2 text-light"></i><strong>Address:</strong> {{ lot.address }}</p>
+            <p><i class="fas fa-thumbtack me-2 text-light"></i><strong>Pin Code:</strong> {{ lot.pin_code }}</p>
+            <p><i class="fas fa-tag me-2 text-light"></i><strong>Price:</strong> ₹{{ lot.price }}</p>
+            <p><i class="fas fa-parking me-2 text-light"></i><strong>Total Spots:</strong> {{ lot.number_of_spots }}</p>
             <p>
               <strong>Available Spots:</strong>
               <span :class="lot.available_spots > 0 ? 'text-success' : 'text-danger'">
@@ -64,19 +68,19 @@
               </span>
             </p>
             <MDBBtn
-              color="primary"
-              block
+              color="warning"
+              class="w-100 sparkle-btn"
               :disabled="lot.available_spots === 0"
               @click="openReservationForm(lot)"
             >
-              Reserve Spot
+              🪄 Reserve Spot
             </MDBBtn>
           </MDBCardBody>
         </MDBCard>
       </MDBCol>
     </MDBRow>
 
-    <!-- Pagination Controls -->
+    <!-- Pagination -->
     <div class="d-flex justify-content-center mt-4">
       <MDBBtn color="dark" :disabled="page === 1" @click="changePage(page - 1)" class="me-2">
         ⏮ Prev
@@ -86,18 +90,19 @@
       </MDBBtn>
     </div>
 
-    <!-- Reservation Modal -->
+    <!-- 🧙 Reservation Modal -->
     <div
       v-if="selectedLot"
-      class="modal d-block"
+      class="modal d-block parchment-blur"
       tabindex="-1"
-      style="background-color: rgba(0,0,0,0.5)"
     >
       <div class="modal-dialog">
-        <div class="modal-content">
+        <div class="modal-content border-warning shadow-5 rounded parchment-border">
           <form @submit.prevent="handleReservation">
-            <div class="modal-header">
-              <h5 class="modal-title">Book the Parking Spot @{{ selectedLot.prime_location_name }}</h5>
+            <div class="modal-header bg-dark text-warning">
+              <h5 class="modal-title">
+                ✨ Reserve at {{ selectedLot.prime_location_name }}
+              </h5>
               <button type="button" class="btn-close" @click="selectedLot = null; selectedSpot = null"></button>
             </div>
             <div class="modal-body">
@@ -105,26 +110,22 @@
                 <label class="form-label">Lot ID</label>
                 <input type="text" class="form-control" :value="selectedLot.id" readonly />
               </div>
-
               <div class="mb-3">
                 <label class="form-label">User ID</label>
                 <input type="text" class="form-control" :value="user.id" readonly />
               </div>
-
               <div class="mb-3">
                 <label class="form-label">Parking Cost (₹)</label>
                 <input v-model="parkingCost" type="number" class="form-control" required />
               </div>
-
               <div class="mb-3">
                 <label class="form-label">Vehicle Number</label>
                 <input v-model="vehicleNumber" type="text" class="form-control" required />
               </div>
             </div>
-
             <div class="modal-footer">
               <MDBBtn color="secondary" @click="selectedLot = null; selectedSpot = null">Cancel</MDBBtn>
-              <MDBBtn type="submit" color="primary">Reserve</MDBBtn>
+              <MDBBtn type="submit" color="warning" class="fw-bold">🧙 Reserve</MDBBtn>
             </div>
           </form>
         </div>
@@ -217,9 +218,16 @@ const handleReservation = async () => {
     selectedSpot.value = { id: res.data.spot_id }
 
     // ✅ Show success message with spot ID
-    successMessage.value = `✅ Spot ${res.data.spot_id} reserved successfully!`
+    toast.success(`🎉 Spot #${res.data.spot_id} reserved successfully!`, {
+      timeout: 4000,
+      closeOnClick: true,
+      pauseOnHover: true,
+    })
+
+    // successMessage.value = `✅ Spot ${res.data.spot_id} reserved successfully!`
     selectedLot.value = null
     await fetchLots()
+
   } catch (err) {
     console.error("❌ Reservation failed:", err.response?.data || err.message)
     error.value = err.response?.data?.message || 'Reservation failed'
@@ -249,18 +257,5 @@ onMounted(fetchLots)
 </script>
 
 <style scoped>
-.parchment-card {
-  background: #fffdf6;
-  border: 2px dashed goldenrod;
-  border-radius: 15px;
-  transition: all 0.3s ease-in-out;
-}
-.parchment-card:hover {
-  box-shadow: 0 0 15px gold;
-  transform: scale(1.02);
-}
-.glowing-title {
-  font-family: 'Cinzel', serif;
-  text-shadow: 1px 1px 8px gold;
-}
+@import "@/assets/user/reserve_spot.css";
 </style>

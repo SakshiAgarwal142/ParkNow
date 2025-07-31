@@ -1,0 +1,250 @@
+/* ====== Base Setup & Font ====== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #0e0e0e;
+  color: #f8f8f8;
+  margin: 0;
+  padding: 0;
+}
+
+/* ====== Glowing Title ====== */
+.glowing-title {
+  font-size: 2.2rem;
+  color: #f1c40f;
+  text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+  font-weight: bold;
+}
+
+/* ====== Form Controls ====== */
+select.form-select,
+input.form-control {
+  background-color: #1c1c1c;
+  border: 1.5px solid #f39c12;
+  color: #ffd700;
+  border-radius: 10px;
+  box-shadow: 0 0 6px rgba(241, 196, 15, 0.3);
+  transition: all 0.3s ease-in-out;
+}
+
+input.form-control:focus,
+select.form-select:focus {
+  border-color: #f1c40f;
+  box-shadow: 0 0 10px #f1c40f;
+}
+
+input.form-control::placeholder,
+.search-input::placeholder {
+  color: #ffe769 !important;
+  opacity: 1;
+  font-style: italic;
+}
+
+/* ====== Search & Filter Wrapper ====== */
+.search-wrapper {
+  background-color: #141414;
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 2px solid #333;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.12);
+  margin-bottom: 2rem;
+}
+
+/* ====== Reservation Card: Vintage Brown Look ====== */
+.parchment-card {
+  background: linear-gradient(135deg, #3b2f2f, #5a4331);
+  background-image: url('https://www.transparenttextures.com/patterns/cream-dust.png');
+  background-blend-mode: overlay;
+  color: #f5e9d5;
+  border: 2px solid #a97c50;
+  border-radius: 14px;
+  padding: 1.5rem;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(165, 120, 65, 0.2);
+  transition: all 0.3s ease;
+}
+
+.parchment-card:hover {
+  border-color: #e0b97d;
+  box-shadow: 0 0 20px rgba(224, 185, 125, 0.3);
+  transform: translateY(-5px);
+}
+
+.parchment-card::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 16px;
+  pointer-events: none;
+  box-shadow: 0 0 10px #e0b97d, 0 0 20px #c69c6d;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.parchment-card .card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffd479;
+  margin-bottom: 12px;
+  text-shadow: 0 0 5px rgba(255, 212, 121, 0.4);
+}
+
+.parchment-card p {
+  margin-bottom: 0.6rem;
+  color: #f3e7d2;
+}
+
+/* ====== Buttons ====== */
+/* .mdb-btn,
+.btn,
+.btn-magical {
+  background: linear-gradient(to right, #f1c40f, #f39c12);
+  color: #111;
+  border: none;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 8px rgba(241, 196, 15, 0.35);
+} */
+
+.mdb-btn:hover,
+.btn:hover,
+.btn-magical:hover {
+  background: #f39c12;
+  color: #000;
+  box-shadow: 0 0 14px rgba(241, 196, 15, 0.6);
+}
+
+.mdb-btn.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+/* ====== Status Tags ====== */
+.status {
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  display: inline-block;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.status-parked {
+  background-color: #145a32;
+  color: #d4fcd6;
+  border: 1px solid #28a745;
+  text-shadow: 0 0 4px rgba(40, 167, 69, 0.4);
+}
+
+.status-released {
+  background-color: #7b1d1d;
+  color: #ffe2e2;
+  border: 1px solid #e74c3c;
+  text-shadow: 0 0 4px rgba(231, 76, 60, 0.4);
+}
+
+/* ====== Highlight Colors ====== */
+.card-highlight-success {
+  color: #2ecc71;
+  font-weight: 600;
+}
+
+.card-highlight-warning {
+  color: #f1c40f;
+  font-weight: 600;
+}
+
+.card-highlight-danger {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+.card-highlight-info {
+  color: #3498db;
+  font-weight: 600;
+}
+
+/* ====== Badges ====== */
+.mdb-badge,
+.badge {
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+/* ====== Modal Styling (Black + Yellow Blend) ====== */
+.custom-modal .modal-content {
+  background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+  border: 2px solid #f1c40f;
+  border-radius: 16px;
+  color: #fff6d1;
+  box-shadow: 0 0 20px rgba(241, 196, 15, 0.3);
+}
+
+.custom-modal-content {
+  background: linear-gradient(to bottom right, #1b1b1b, #3a2f00);
+  color: #ffefb3;
+  border-radius: 16px;
+  padding: 2rem;
+  border: 2px solid #f1c40f;
+  box-shadow: 0 0 20px rgba(241, 196, 15, 0.25);
+}
+
+.custom-modal-content h5,
+.custom-modal-content label {
+  color: #ffe769;
+  font-weight: bold;
+  text-shadow: 0 0 6px rgba(255, 230, 100, 0.3);
+}
+
+.custom-modal .modal-header,
+.custom-modal .modal-footer {
+  background-color: #181818;
+  border-color: #333;
+}
+
+.custom-modal .modal-title {
+  font-weight: bold;
+  color: #f1c40f;
+  text-shadow: 0 0 4px rgba(241, 196, 15, 0.4);
+}
+
+.custom-modal .btn-close {
+  filter: invert(1);
+}
+
+/* ====== Pagination Buttons ====== */
+.pagination .btn {
+  background-color: #222;
+  color: #f1c40f;
+  border: 1px solid #444;
+  margin: 0 4px;
+}
+
+.pagination .btn:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+/* ====== Tooltip Styling ====== */
+.tooltip-inner {
+  background-color: #f1c40f !important;
+  color: #111 !important;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(241, 196, 15, 0.5);
+}
+
+.tooltip-arrow::before {
+  border-top-color: #f1c40f !important;
+}
+
+/* ====== Responsive Fixes ====== */
+@media (max-width: 768px) {
+  .search-wrapper {
+    padding: 1rem 0.5rem;
+  }
+  .glowing-title {
+    font-size: 1.6rem;
+  }
+}

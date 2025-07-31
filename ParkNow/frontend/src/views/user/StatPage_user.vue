@@ -1,63 +1,64 @@
 <template>
-  <MDBContainer class="mt-5">
-    <!-- Page Title -->
+  <MDBContainer class="stat-dashboard mt-5">
+    <!-- Header -->
     <div class="text-center mb-5">
-      <h1 class="fw-bold display-5">🚗 Your Parking Insights</h1>
-      <p class="text-muted">Get a visual summary of your parking habits, payments, and trends.</p>
+      <h1 class="fw-bold display-5 text-glow">
+        🚗 Your Parking Insights
+      </h1>
+      <p class="text-muted">A visual dashboard of your parking journey, habits, and smart decisions.</p>
     </div>
 
-  <!-- Stat Cards -->
+    <!-- Stat Cards -->
     <MDBRow class="g-4">
       <MDBCol md="4" v-for="card in statCards" :key="card.label">
-        <MDBCard class="text-center stat-card shadow-sm hover-shadow border-0">
+        <MDBCard class="text-center stat-card shadow-sm">
           <MDBCardBody>
-            <h6 class="text-uppercase text-muted small">{{ card.label }}</h6>
-            <h3 class="fw-bold text-primary">{{ card.value }}</h3>
+            <h6 class="text-uppercase text-muted small">
+              <i :class="card.icon" class="me-2 text-glow" />{{ card.label }}
+            </h6>
+            <h3 class="stat-value">{{ card.value }}</h3>
           </MDBCardBody>
         </MDBCard>
       </MDBCol>
     </MDBRow>
 
-      <!-- Section: Reservation Status -->
+    <!-- Reservation Status Section -->
     <div class="mt-5">
-      <h4 class="section-title">📊 Reservation Status</h4>
+      <h4 class="section-title">
+        <i class="fas fa-chart-pie text-glow" /> Reservation Status
+      </h4>
       <MDBRow class="mt-3">
-        <MDBCol md="6">
-          <canvas ref="pieChart" />
-        </MDBCol>
-        <MDBCol md="6">
-          <canvas ref="lineChart" />
-        </MDBCol>
+        <MDBCol md="6"><canvas ref="pieChart" /></MDBCol>
+        <MDBCol md="6"><canvas ref="lineChart" /></MDBCol>
       </MDBRow>
     </div>
 
-    <!-- Section: Duration & Payments -->
+    <!-- Duration & Payment Trends -->
     <div class="mt-5">
-      <h4 class="section-title">⏱️ Parking Duration & 💳 Payment Trends</h4>
+      <h4 class="section-title">
+        <i class="fas fa-clock text-glow" /> Duration & <i class="fas fa-credit-card ms-2 text-glow" /> Payment Trends
+      </h4>
       <MDBRow class="mt-3">
-        <MDBCol md="6">
-          <canvas ref="durationChart" />
-        </MDBCol>
-        <MDBCol md="6">
-          <canvas ref="paymentTrendChart" />
-        </MDBCol>
+        <MDBCol md="6"><canvas ref="durationChart" /></MDBCol>
+        <MDBCol md="6"><canvas ref="paymentTrendChart" /></MDBCol>
       </MDBRow>
     </div>
 
-    <!-- Section: Locations & Cost -->
+    <!-- Top Locations & Cost -->
     <div class="mt-5">
-      <h4 class="section-title">📍 Top Locations & 💰 Cost Distribution</h4>
+      <h4 class="section-title">
+        <i class="fas fa-map-marker-alt text-glow" /> Top Locations & 
+        <i class="fas fa-coins ms-2 text-glow" /> Cost Distribution
+      </h4>
       <MDBRow class="mt-3">
-        <MDBCol md="6">
-          <canvas ref="topLocationsChart" />
-        </MDBCol>
-        <MDBCol md="6">
-          <canvas ref="costDistributionChart" />
-        </MDBCol>
+        <MDBCol md="6"><canvas ref="topLocationsChart" /></MDBCol>
+        <MDBCol md="6"><canvas ref="costDistributionChart" /></MDBCol>
       </MDBRow>
     </div>
   </MDBContainer>
 </template>
+
+
 
 <script setup>
 import { ref, onMounted } from 'vue'
@@ -246,30 +247,7 @@ function drawCostDistributionChart(data) {
 </script>
 
 <style scoped>
-canvas {
-  max-width: 100%;
-  background: #fff;
-  border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
+@import "@/assets/user/stats.css";
 
-.section-title {
-  font-weight: 600;
-  color: #444;
-  border-left: 6px solid #4caf50;
-  padding-left: 12px;
-}
-
-.stat-card {
-  background: linear-gradient(135deg, #f8f9fa, #ffffff);
-  border-left: 6px solid #4caf50;
-  transition: transform 0.2s;
-}
-
-.stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-}
 </style>
 

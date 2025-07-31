@@ -1,53 +1,96 @@
-/* .sidebar {
-  width: 240px;
-}
-.sidebar-link {
-  cursor: pointer;
-  padding: 10px 15px;
-  transition: background 0.3s;
-}
-.sidebar-link:hover {
-  background-color: rgba(111, 66, 193, 0.2);
-  cursor: pointer;
-}
-.active-link {
-  background-color: #6f42c1 !important;
-  color: #fff !important;
-  font-weight: bold;
-}
-
-
 .sidebar {
-  width: 240px;
-  min-height: 100vh;
-  background-color: var(--deep-navy);
-  border-right: 1px solid var(--magic-gold);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  width: 260px;
+  height: calc(100vh - 56px);
+  background: #1b1b1b url('@/assets/parchment.jpg') no-repeat center center;
+  background-size: cover;
+  padding: 20px 0;
+  overflow-y: auto;
+  z-index: 998;
+
+  /* Clean border and subtle shadow */
+  border-right: 2px solid gold;
+  box-shadow: 2px 0 4px rgba(255, 215, 0, 0.15); /* Soft shadow */
 }
 
-.sidebar-header {
-  font-family: 'Cinzel Decorative', cursive;
-  color: var(--magic-gold);
-  text-shadow: 1px 1px 4px var(--magic-gold);
-}
-
-.nav-link {
-  color: var(--soft-white);
-  padding: 10px 15px;
-  border-radius: 4px;
-  transition: all 0.3s ease;
+/* Navigation Items */
+.nav-list li {
+  padding: 14px 24px;
+  font-size: 1rem;
+  color: #fff8dc;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border-left: 4px solid transparent;
+  border-radius: 0 20px 20px 0;
   font-weight: 500;
+  position: relative;
 }
-.nav-link:hover {
-  background-color: var(--mystic-blue);
-  color: var(--magic-gold);
-  box-shadow: 0 0 8px var(--magic-gold);
+
+.nav-list li:hover {
+  background-color: rgba(255, 215, 0, 0.1);
+  color: gold;
+  border-left: 4px solid gold;
+  transform: translateX(3px);
+  text-shadow: none; /* Removed text glow */
 }
-.nav-link.active {
-  background-color: var(--magic-gold);
-  color: var(--deep-navy);
-  font-weight: 700;
-  border-left: 4px solid var(--accent);
-} */
+
+.nav-list li.active {
+  background-color: rgba(255, 215, 0, 0.15);
+  border-left: 4px solid gold;
+  color: gold;
+  font-weight: 600;
+}
+
+.nav-list i {
+  margin-right: 14px;
+  min-width: 22px;
+  font-size: 1.1rem;
+  color: gold;
+}
+
+/* Hamburger Button */
+.hamburger-wrapper {
+  position: fixed;
+  top: 72px;
+  left: 16px;
+  z-index: 999;
+}
+
+.hamburger-btn {
+  border-radius: 8px;
+  background-color: #1c1c1c;
+  color: gold;
+  border: 1px solid #ffc107;
+  box-shadow: none; /* Removed glow */
+}
+
+/* Animation: Slide */
+.slide-fade-enter-active,
+.slide-fade-leave-active {
+  transition: all 0.25s ease;
+}
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+/* Scrollbar */
+.magic-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.magic-scroll::-webkit-scrollbar-thumb {
+  background-color: gold;
+  border-radius: 6px;
+}
+.magic-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: gold transparent;
+}
+.magic-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

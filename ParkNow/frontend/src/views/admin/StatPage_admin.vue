@@ -6,7 +6,7 @@
     <MDBRow class="g-4">
       <!-- Stat Cards -->
       <MDBCol md="4" v-for="card in statCards" :key="card.label">
-        <MDBCard class="text-center shadow-3 hover-shadow" style="border-left: 6px solid #2196f3;">
+        <MDBCard class="text-center stat-card-admin">
           <MDBCardBody>
             <h5 class="text-muted">{{ card.label }}</h5>
             <h3 class="fw-bold">{{ card.value }}</h3>
@@ -123,10 +123,5 @@ function drawLineChart(data) {
 </script>
 
 <style scoped>
-canvas {
-  max-width: 100%;
-  background: #fff;
-  border-radius: 12px;
-  padding: 12px;
-}
+@import "@/assets/admin/stats.css";
 </style>

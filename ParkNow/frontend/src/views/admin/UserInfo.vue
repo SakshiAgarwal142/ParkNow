@@ -25,7 +25,7 @@
         />
       </MDBCol>
       <MDBCol md="4" class="d-flex align-items-end">
-        <MDBBtn color="primary" @click="applySearch">🔍 Search</MDBBtn>
+        <MDBBtn color="warning" @click="applySearch">🔍 Search</MDBBtn>
       </MDBCol>
     </MDBRow>
 
@@ -145,18 +145,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.parchment-card {
-  background: #fffdf6;
-  border: 2px dashed goldenrod;
-  border-radius: 15px;
-  transition: all 0.3s ease-in-out;
-}
-.parchment-card:hover {
-  box-shadow: 0 0 15px gold;
-  transform: scale(1.02);
-}
-.glowing-title {
-  font-family: 'Cinzel', serif;
-  text-shadow: 1px 1px 8px gold;
-}
+@import "@/assets/admin/userInfo.css";
+
 </style>

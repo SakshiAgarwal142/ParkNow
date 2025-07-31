@@ -223,8 +223,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.glowing-title {
-  font-family: 'Cinzel', serif;
-  text-shadow: 0 0 6px #00bfff;
-}
+@import "@/assets/admin/reservationData.css";
 </style>
+

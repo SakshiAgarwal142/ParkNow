@@ -58,14 +58,14 @@
     <!-- 🗂️ Parking Lot Cards Wrapper -->
     <MDBRow>
       <MDBCol v-for="lot in filteredLots" :key="lot.id" md="6" lg="4" class="mb-4">
-        <MDBCard>
+        <MDBCard class="keypad-card mb-4">
           <!-- 📌 Lot Header -->
           <MDBCardHeader class="d-flex justify-content-between align-items-center">
             <div>
               <MDBTypography tag="h5">{{ lot.prime_location_name }}</MDBTypography>
               <MDBBadge color="info" pill>Occupied: {{ lot.occupiedCount }}/{{ lot.totalCount }}</MDBBadge>
             </div>
-            <div>
+            <div class="button-group d-flex gap-2 mt-2">
               <MDBBtn size="sm" @click="toggleView(lot.id)" color="info" class="me-2">{{ visibleLotId === lot.id ? 'Hide' : 'View' }}</MDBBtn>
               <MDBBtn size="sm" color="danger" @click="deleteLot(lot)">Delete</MDBBtn>
             </div>

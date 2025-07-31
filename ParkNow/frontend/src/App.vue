@@ -22,7 +22,7 @@ import { onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 
 import Topbar from '@/components/layout/TopBar.vue'
-import Searchbar from '@/components/layout/SearchBar.vue'
+// import Searchbar from '@/components/layout/SearchBar.vue'
 import Sidebar from '@/components/layout/SideBar.vue'
 import Footer from '@/components/layout/Footer.vue'
 
@@ -49,7 +49,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-@import "@/assets/base/layout.css";
-@import "@/assets/base/magic.css";
+
 
 </style>

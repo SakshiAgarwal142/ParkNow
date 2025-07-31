@@ -34,21 +34,22 @@
             label="Search My Reservations"
             v-model="searchQuery"
             type="text"
-            class="form-control glowing-input"
+            class="form dark glowing-input"
+            color="info"
             placeholder="Start typing to filter..."
           />
         </MDBCol>
 
         <!-- 🔍 Search Button -->
         <MDBCol md="2">
-          <MDBBtn color="primary" block @click="applySearch">
+          <MDBBtn color="warning" block @click="applySearch" class="text-dark fw-bold">
             🔍 Search
           </MDBBtn>
         </MDBCol>
 
         <!-- 📅 Export Button -->
         <MDBCol md="2">
-          <MDBBtn color="info" block @click="exportCSV" :disabled="loading">
+          <MDBBtn color="info" block @click="exportCSV" :disabled="loading" class="text-dark fw-bold">
             📅 Export CSV
           </MDBBtn>
         </MDBCol>
@@ -332,29 +333,7 @@ onMounted(fetchReservations)
 </script>
 
 <style scoped>
-.parchment-card {
-  background: #fffdf6;
-  border: 2px dashed goldenrod;
-  border-radius: 15px;
-  transition: all 0.3s ease-in-out;
-}
-.parchment-card:hover {
-  box-shadow: 0 0 15px gold;
-  transform: scale(1.02);
-}
-.glowing-title {
-  font-family: 'Cinzel', serif;
-  text-shadow: 1px 1px 8px gold;
-}
-.glowing-input {
-  border: 2px solid #ffd700;
-  border-radius: 12px;
-  box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
-}
-.glowing-input:focus {
-  outline: none;
-  box-shadow: 0 0 14px rgba(255, 215, 0, 0.6);
-}
+@import "@/assets/user/history.css";
 
 </style>
 
