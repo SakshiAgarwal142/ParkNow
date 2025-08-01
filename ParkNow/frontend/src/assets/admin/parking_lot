@@ -121,7 +121,7 @@ label, p, span, .form-label {
 
 /* === Collapse Content === */
 .card-text {
-  background-color: #111;
+  background-color: #f1f0ed;
   border: 1px dashed #f1c40f;
   border-radius: 10px;
   padding: 0.75rem;
@@ -479,7 +479,7 @@ body::before {
   content: "";
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background-image: radial-gradient(rgba(255, 215, 0, 0.015) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(184, 166, 63, 0.015) 1px, transparent 1px);
   background-size: 30px 30px;
   pointer-events: none;
   z-index: 0;

@@ -10,7 +10,7 @@ from utils.email_templates.confirmation import signup_confirmation
 from api.extensions import cache
 
 
-# 📌 Signup Endpoint
+# Signup Endpoint
 class SignupResource(Resource):
     
     def options(self):
