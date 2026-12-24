@@ -7,7 +7,8 @@ dashboards, live spot availability, booking history, personal and platform-wide
 analytics, and optional background jobs for email reminders and scheduled reports.
 
 The project has two parts: a Flask REST API backend and a Vue 3 single-page
-frontend that talks to it over JSON.
+frontend that talks to it over JSON. It was built for the IIT Madras BS Modern
+Application Development II (MAD-II) project.
 
 ## Features
 
