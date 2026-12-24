@@ -1,0 +1,73 @@
+.admin-dashboard {
+  background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+  color: #f7f7f7;
+  border-radius: 16px;
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+.text-glow {
+  color: #f1c40f;
+  text-shadow: 0 0 8px #f1c40f, 0 0 12px #f39c12;
+}
+
+.welcome-box {
+  background-color: #1d1d1d;
+  color: #fefefe;
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(243, 156, 18, 0.15);
+}
+
+.gold-card {
+  background: linear-gradient(135deg, #2c2c2c, #1d1d1d);
+  color: #ffeaa7;
+  border-left: 6px solid #f1c40f;
+  border-radius: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.gold-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(243, 156, 18, 0.3);
+}
+
+.gold-card p {
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+::selection {
+  background: #f1c40f33;
+}
+.chart-box {
+  background-color: #1a1a1a;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(243, 156, 18, 0.08);
+  padding: 1.5rem;
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 500px; /* Set a max width */
+  height: auto;
+  transition: all 0.3s ease;
+}
+
+.chart-canvas {
+  width: 100% !important;
+  height: 280px !important; /* Reduce height */
+}
+.chart-container-sm {
+  position: relative;
+  height: 220px; /* Adjust this to shrink or grow chart */
+  max-width: 100%;
+}
+.chart-box {
+  background: #1d1d1d;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(241, 196, 15, 0.1);
+  min-height: 260px;
+  max-height: 300px;
+}
+canvas {
+  max-height: 220px !important;
+}

@@ -1,0 +1,143 @@
+/* Global Base */
+body {
+  background: linear-gradient(145deg, #0f0f0f, #1a1a1a);
+  color: #f1c40f;
+  font-family: 'Orbitron', 'Cinzel', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Input Fields (Forms, Modal, Search) */
+input.form-control,
+select.form-select,
+textarea.form-control {
+  background-color: #1c1c1c !important;
+  color: #f1c40f !important;
+  border: 1px solid #f39c12 !important;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+input.form-control::placeholder,
+textarea.form-control::placeholder {
+  color: #ffffffa0 !important;
+  opacity: 0.7;
+}
+
+/* Search Field Icon (Clickable on right) */
+.search-glow {
+  box-shadow: 0 0 12px #f39c12;
+  border-radius: 10px;
+}
+/* .glowing-select {
+  background-color: #1a1a1a;
+  color: #f1c40f;
+  border: 1px solid #f39c12;
+} */
+
+/* Modal Custom */
+.modal-content {
+  background: #181818;
+  border: 2px solid #f1c40f;
+  border-radius: 12px;
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #1c1c1c;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(120deg, #f1c40f, #f39c12);
+  border-radius: 6px;
+}
+
+/* Card Glow Magic */
+.parchment-card {
+  background: linear-gradient(135deg, #1f1f1f, #292929);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  color: #f1f1f1;
+  border-radius: 14px;
+  padding: 1.2rem;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.parchment-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(241, 196, 15, 0.4);
+  border-image: linear-gradient(45deg, #f1c40f, #2ecc71, #00cec9) 1;
+}
+
+/* Reserve Button */
+.reserve-btn {
+  background-color: #2ecc71 !important;
+  color: #000 !important;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.4);
+}
+
+.reserve-btn:hover {
+  background-color: #27ae60 !important;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(39, 174, 96, 0.6);
+}
+
+.reserve-btn:disabled {
+  background-color: #555 !important;
+  color: #999 !important;
+  opacity: 0.7;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Title Style */
+.glowing-title {
+
+  font-weight: 900;
+  font-size: 2.2rem;
+  color: #f1c40f;
+
+  /* animation: glowFade 2s infinite alternate; */
+}
+
+@keyframes glowFade {
+  from {
+    text-shadow: 0 0 6px #f1c40f;
+  }
+  to {
+    text-shadow: 0 0 12px #00cec9;
+  }
+}
+
+/* Button Yellow-Gold */
+.mdb-btn-golden {
+  background: linear-gradient(120deg, #f1c40f, #f39c12);
+  color: #121212 !important;
+  font-weight: bold;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #f1c40f;
+}
+
+.mdb-btn-golden:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #f1c40f;
+}
+
+/* Alerts */
+.alert-success {
+  background-color: #2ecc71;
+  color: #1a1a1a;
+  font-weight: bold;
+}
+.alert-danger {
+  background-color: #e74c3c;
+  color: #fff;
+  font-weight: bold;
+}

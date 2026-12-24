@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables and secrets
+.env
+backend/.env
+
+# Databases and local data
+instance/
+backend/instance/
+*.sqlite3
+*.sqlite3-journal
+*.db
+dump.rdb
+
+# Flask / Celery runtime
+celerybeat-schedule
+celerybeat.pid
+
+# Node / Vite frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+.vite/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

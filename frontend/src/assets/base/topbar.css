@@ -1,0 +1,145 @@
+/* ================== Topbar Master Styling ================== */
+
+/* Glowing Magical Navbar */
+.navbar-glow {
+  background-color: #0d0d0d !important;
+  box-shadow: 0 0 20px rgba(255, 213, 79, 0.15);
+  border-bottom: 2px solid rgba(249, 200, 14, 0.4);
+  padding: 0.75rem 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  transition: background 0.3s ease-in-out;
+  position: relative;
+  overflow: visible !important;
+}
+
+/* Logo + Brand Title */
+.text-glow,
+.navbar-title {
+  color: #f9c80e !important;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  font-size: 1.35rem;
+  text-shadow:
+    0 0 6px rgba(255, 193, 7, 0.6),
+    0 0 12px rgba(255, 193, 7, 0.3),
+    0 0 18px rgba(255, 193, 7, 0.1);
+  white-space: nowrap;
+}
+
+/* Animated Floating Logo */
+.magic-logo {
+  font-size: 1.6rem;
+  color: #f9c80e;
+  animation: floatGlow 3.5s ease-in-out infinite;
+}
+
+/* Magic Floating Animation */
+@keyframes floatGlow {
+  0%, 100% {
+    transform: translateY(0);
+    text-shadow: 0 0 4px rgba(255, 222, 89, 0.3);
+  }
+  50% {
+    transform: translateY(-5px);
+    text-shadow: 0 0 16px rgba(255, 222, 89, 0.7);
+  }
+}
+
+/* Icon Buttons */
+.btn-icon {
+  background-color: #111 !important;
+  color: #f9c80e !important;
+  border: 1px solid #444 !important;
+  border-radius: 8px;
+  padding: 6px 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-icon:hover {
+  background-color: #f9c80e !important;
+  color: #111 !important;
+  box-shadow: 0 0 10px rgba(255, 223, 89, 0.6);
+  transform: scale(1.08);
+}
+
+/* Notification Dot */
+.badge-dot {
+  background-color: #ff3b3b;
+  box-shadow: 0 0 6px rgba(255, 0, 0, 0.8);
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  margin-left: -5px;
+}
+
+/* Profile Dropdown */
+.custom-dropdown {
+  background: #111111;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  padding: 0.5rem 0;
+  min-width: 180px;
+  position: absolute;
+}
+
+.dropdown-item {
+  color: #f1f1f1;
+  font-weight: 500;
+  padding: 0.75rem 1.2rem;
+  transition: 0.2s ease;
+  border-bottom: 1px solid #222;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: rgba(255, 208, 0, 0.15);
+  color: #f9c80e;
+  transform: translateX(4px);
+}
+
+/* Dark Mode (Optional Support) */
+body.dark-mode .custom-dropdown,
+body.dark-mode .dropdown-item {
+  background-color: #121212;
+  color: #fefefe;
+}
+
+/* Magical Status Badge */
+.badge.bg-dark {
+  background: linear-gradient(135deg, #f9c80e, #f39c12);
+  color: #111;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  border-radius: 999px;
+  box-shadow: 0 0 6px rgba(255, 200, 40, 0.4);
+}
+
+/* Mobile Responsive Enhancements */
+@media (max-width: 768px) {
+  .navbar-title {
+    font-size: 1.1rem;
+  }
+
+  .btn-icon {
+    padding: 5px 8px;
+    font-size: 0.9rem;
+  }
+
+  .dropdown-item {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .magic-logo {
+    font-size: 1.3rem;
+  }
+}

@@ -1,0 +1,131 @@
+/* === USERINFO CARD: Enhanced Magical Yellow-Gold Glow === */
+.parchment-card {
+  background: linear-gradient(135deg, #1e1c11, #2c2815); /* deeper enchanted parchment */
+  border: 2px solid #ffeb3b;
+  border-radius: 20px;
+  padding: 1.75rem 2rem;
+  color: #fffde7;
+  box-shadow:
+    0 10px 24px rgba(255, 215, 0, 0.25),
+    inset 0 0 10px rgba(255, 235, 59, 0.03);
+  transition: all 0.35s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(2px);
+}
+
+/* Hover Magic */
+.parchment-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #ffee58;
+  box-shadow:
+    0 0 36px 8px rgba(255, 235, 59, 0.35),
+    inset 0 0 12px rgba(253, 216, 53, 0.06);
+}
+
+/* Animated Outline Glow */
+.parchment-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(255, 235, 59, 0.25), transparent);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.parchment-card:hover::before {
+  opacity: 1;
+}
+
+/* Header Title Glow */
+.glowing-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #fff176;
+  letter-spacing: 1.2px;
+  text-shadow:
+    0 0 12px #fdd835cc,
+    0 0 20px #ffee58aa;
+  margin-bottom: 1rem;
+}
+
+/* Section Title with Accents */
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fdd835;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px dashed #fdd835;
+  padding-bottom: 0.4rem;
+  text-shadow: 0 0 6px rgba(253, 216, 53, 0.2);
+}
+
+/* Info Paragraphs */
+.parchment-card p {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #fffde7;
+  letter-spacing: 0.3px;
+}
+.parchment-card p strong {
+  color: #ffee58;
+  font-weight: 600;
+}
+
+/* Role Badge - Glowing & Pulsing */
+.mdb-badge {
+  padding: 0.45rem 0.75rem;
+  font-weight: bold;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  background-color: #fdd835 !important;
+  color: #212121 !important;
+  box-shadow: 0 0 8px #ffeb3b;
+  border-radius: 12px;
+  animation: pulse 2.4s infinite ease-in-out;
+  letter-spacing: 0.8px;
+}
+
+/* Tooltip Highlight */
+[data-mdb-toggle="tooltip"] {
+  cursor: help;
+  text-decoration: underline dotted #ffee58;
+  text-underline-offset: 2px;
+  color: #fdd835;
+}
+
+/* Form Inputs - Glowy Frame */
+.glowing-input,
+.form-select {
+  border: 1px solid #fbc02d;
+  background-color: #1a1a1a;
+  color: #fff9c4;
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  transition: box-shadow 0.3s ease, border 0.3s ease;
+}
+
+.glowing-input:focus,
+.form-select:focus {
+  border-color: #ffd700;
+  box-shadow: 0 0 10px #ffd54f;
+  outline: none;
+}
+
+.glowing-input::placeholder {
+  color: #ffeb3b;
+  opacity: 0.7;
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 235, 59, 0.4); }
+  70% { box-shadow: 0 0 0 12px rgba(255, 235, 59, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 235, 59, 0); }
+}
